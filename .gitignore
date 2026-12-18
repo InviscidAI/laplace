@@ -1,0 +1,8 @@
+.venv*/
+.env
+runs/
+data/
+tools/
+__pycache__/
+*.egg-info/
+MUJOCO_LOG.TXT

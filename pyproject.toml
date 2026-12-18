@@ -1,0 +1,17 @@
+[project]
+name = "laplace"
+version = "0.0.1"
+description = "Predict the future of a video by rebuilding the scene and simulating it"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pillow", "opencv-python-headless", "open3d", "trimesh", "modal", "anthropic", "pydantic", "scipy", "mujoco", "coacd", "networkx", "xatlas"]
+
+[project.scripts]
+real2sim = "real2sim.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["real2sim"]

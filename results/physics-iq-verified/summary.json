@@ -1,0 +1,9 @@
+{
+ "run": "agy_run_01",
+ "scenarios": 66,
+ "clips": 198,
+ "verified_run": 69.84,
+ "verified_freeze": 30.48,
+ "verified_loop": 36.71,
+ "clips_below_a_baseline": 18
+}
