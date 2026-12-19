@@ -1,6 +1,7 @@
 # Laplace on Physics-IQ Verified (v2v): predicting the future by simulating it
 
-**Physics-IQ Verified score: 69.84** (one run, all 198 clips, no selection). Baselines on the same scorer:
+**Physics-IQ Verified score: 69.30 ± 0.50** (mean and sample standard deviation of 4 runs, all 198 clips each, no
+selection). Baselines on the same scorer:
 freezing the last input frame scores 30.48, looping the input scores 36.71.
 
 Laplace does not generate video. For each clip, an LLM agent rebuilds the scene as metric 3D models, writes a
@@ -49,17 +50,24 @@ the future frames, usually compositing them over a clean background plate of the
   and their masks are never copied into it, and no file the agent can read contains them.
 - `check` compares only against the input period the agent was given.
 - No best-of-N selection, no prompt rewriting, and no tuning on Physics-IQ (Verified or Original). The harness
-  was developed on our own videos and other datasets. Each clip has exactly one prediction, from one run.
+  was developed on our own videos and other datasets. Each clip has exactly one prediction per run.
 
 ## Results
 
 Scored with the benchmark's own code (mask generation, per-view metrics and `IQTable`, Verified workflow).
 
-| | Physics-IQ Verified |
-|---|---|
-| Laplace, run 1 (198 clips, no selection) | **69.84** |
-| Freeze last input frame | 30.48 |
-| Loop the input | 36.71 |
+| Run | Antigravity CLI | Physics-IQ Verified |
+|---|---|---|
+| 1 | 1.5.28 | 69.84 |
+| 2 | 1.6.0 | 69.44 |
+| 3 | 1.6.0 | 68.63 |
+| 4 | 1.6.0 | 69.30 |
+| **Mean ± std (n = 4)** | | **69.30 ± 0.50** |
+| Freeze last input frame | | 30.48 |
+| Loop the input | | 36.71 |
+
+The four runs use the same harness, prompts and model; only the Antigravity CLI version differs between run 1 and
+runs 2–4. Each run has one prediction per clip, with no selection. The analysis below is of run 1.
 
 Per scenario, averaged over its three views, 19 of the 66 scenarios score 0.9 or more, and 19 score below 0.5.
 
@@ -110,6 +118,6 @@ and none was rerun because of its score.
 
 ## Files
 
-- `per_clip.csv`: the run, freeze and loop scores for every clip.
-- `summary.json`: the overall scores.
-- The 198 predicted videos and `descriptions.csv` are on Hugging Face: [ziming-qiu/laplace-physics-iq-verified](https://huggingface.co/datasets/ziming-qiu/laplace-physics-iq-verified).
+- `per_clip.csv`: each run's score and the freeze and loop scores for every clip.
+- `summary.json`: each run's score, the mean and standard deviation, and the baselines.
+- Run 1's 198 predicted videos and `descriptions.csv` are on Hugging Face: [ziming-qiu/laplace-physics-iq-verified](https://huggingface.co/datasets/ziming-qiu/laplace-physics-iq-verified).

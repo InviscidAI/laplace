@@ -1,9 +1,21 @@
 {
- "run": "agy_run_01",
  "scenarios": 66,
  "clips": 198,
- "verified_run": 69.84,
+ "runs": {
+  "run1": 69.84,
+  "run2": 69.44,
+  "run3": 68.63,
+  "run4": 69.3
+ },
+ "mean": 69.3,
+ "std": 0.5,
+ "std_note": "sample standard deviation over the 4 runs",
+ "antigravity_cli": {
+  "run1": "1.5.28",
+  "run2": "1.6.0",
+  "run3": "1.6.0",
+  "run4": "1.6.0"
+ },
  "verified_freeze": 30.48,
- "verified_loop": 36.71,
- "clips_below_a_baseline": 18
+ "verified_loop": 36.71
 }
