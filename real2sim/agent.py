@@ -1,6 +1,6 @@
 """Phone video -> one 3D model per object, by a planner agent.
 
-The planner (Opus) gets only a working folder with the video in it, and these tools:
+The planner (PLANNER) gets only a working folder with the video in it, and these tools:
   shell(command)            run a command in the working folder
   scan(frames_dir)          frames -> metric scene mesh + cameras (VGGT poses, MoGe-2 scale, fusion)
   segment(name, frame, box) SAM 2 from one box, tracked through the frames, cut out of the scan
@@ -9,11 +9,11 @@ The planner (Opus) gets only a working folder with the video in it, and these to
   scan_mesh(name)           the object's own scan cut, closed into a solid, no LLM
   render(frame)             a scanned frame, and every finished model drawn into it
 
-The writer (Haiku) sees the planner's instructions, the frames showing the object with its mask and the
+The writer (CHEAP) sees the planner's instructions, the frames showing the object with its mask and the
 object's scan. Its tool fit(code) returns the fitted values, the outline overlap, the gap to the scan points
-and a sheet; it may change the structure and fit again (capped), and ends with done(summary). A separate Opus
-reviewer then decides keep or rebuild; on rebuild an Opus writer goes again with the reviewer's problems, and
-Opus picks the better of the two.
+and a sheet; it may change the structure and fit again (capped), and ends with done(summary). A separate
+reviewer (review.REVIEWER) then decides keep or rebuild; on rebuild a STRONG writer goes again with the reviewer's
+problems, and the reviewer picks the better of the two.
 
 Working folder layout: scan/ (frames, cameras, scene.ply), segments/<name>.*, builds/<name>/, models/<name>.ply
 (the kept model of each object, in scene coordinates).
@@ -647,7 +647,7 @@ def build_once(tgt: Target, instructions: str, model: str, out: Path, log, frame
 
 
 def do_build(work: Path, name: str, instructions: str, log, frames: list[int] | None = None):
-    """Haiku writes the program and it is fitted; the reviewer (review.REVIEWER) checks it; on rebuild Opus writes it
+    """The CHEAP writer writes the program and it is fitted; the reviewer (review.REVIEWER) checks it; on rebuild STRONG writes it
     again with the problems, it is fitted, and the reviewer picks one."""
     if not (work / "segments" / f"{name}.ply").exists():
         return [text(f"No scan cut for '{name}': segment it first (segment's name must match).")]
