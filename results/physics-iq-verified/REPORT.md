@@ -120,4 +120,4 @@ and none was rerun because of its score.
 
 - `per_clip.csv`: each run's score and the freeze and loop scores for every clip.
 - `summary.json`: each run's score, the mean and standard deviation, and the baselines.
-- Run 1's 198 predicted videos and `descriptions.csv` are on Hugging Face: [ziming-qiu/laplace-physics-iq-verified](https://huggingface.co/datasets/ziming-qiu/laplace-physics-iq-verified).
+- The predicted videos of all 4 runs (198 per run) and `descriptions.csv` are on Hugging Face: [ziming-qiu/laplace-physics-iq-verified](https://huggingface.co/datasets/ziming-qiu/laplace-physics-iq-verified).
